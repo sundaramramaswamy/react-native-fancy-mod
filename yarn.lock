@@ -11060,9 +11060,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-windows@portal:/D:/Code/react-native-windows/vnext::locator=myfancymod%40workspace%3A.":
-  version: 0.0.0-use.local
-  resolution: "react-native-windows@portal:/D:/Code/react-native-windows/vnext::locator=myfancymod%40workspace%3A."
+"react-native-windows@npm:0.0.0-canary.1011":
+  version: 0.0.0-canary.1011
+  resolution: "react-native-windows@npm:0.0.0-canary.1011"
   dependencies:
     "@babel/runtime": ^7.0.0
     "@jest/create-cache-key-function": ^29.7.0
@@ -11113,8 +11113,9 @@ __metadata:
     "@types/react": ^19.1.0
     react: ^19.1.0
     react-native: 0.82.0-nightly-20250806-5936f29d6
+  checksum: fd5760bb3b276c2b12673317329468fea4adfc14058aba1461df50faed9f2b3f7424268ebace026f21fb0160b39bbdd3cb0e7cbb956533f39ea0f88c5b2648c9
   languageName: node
-  linkType: soft
+  linkType: hard
 
 "react-native@npm:0.82.0-nightly-20250806-5936f29d6":
   version: 0.82.0-nightly-20250806-5936f29d6
