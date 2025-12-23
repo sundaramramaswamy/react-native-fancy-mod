@@ -211,9 +211,6 @@
     "type": "turbo-module",
     "version": "0.48.9"
   },
-  "resolutions": {
-    "react-native-windows": "portal:/D:/Code/react-native-windows/vnext"
-  },
   "react-native-windows": {
     "init-windows": {
       "name": "myfancymod",
