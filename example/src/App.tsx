@@ -8,7 +8,7 @@ export default function App() {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const handlePress = () => {
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % labels.length);
+    setCurrentIndex((prevIndex) => (prevIndex + 1) % LABELS.length);
   };
 
   return (

@@ -58,6 +58,13 @@ void FancyButtonComponentView::InitializeContentIsland(
   const winrt::Microsoft::ReactNative::Composition::ContentIslandComponentView &islandView) {
   auto button = winrt::Microsoft::UI::Xaml::Controls::Button();
 
+  // Store button reference for CreateAutomationPeer
+  m_button = button;
+
+  // Enable keyboard accessibility
+  button.IsTabStop(true);
+  button.UseSystemFocusVisuals(true);
+
   // Additional event hookup/properties
   // Listen for size changes on the button
   button.SizeChanged([this](auto const& /*sender*/, auto const& /*args*/) {
@@ -112,6 +119,19 @@ void FancyButtonComponentView::UpdateState(
   const winrt::Microsoft::ReactNative::IComponentState& newState) noexcept {
   m_state = newState;
 }
+
+winrt::Windows::Foundation::IInspectable FancyButtonComponentView::CreateAutomationPeer(
+  [[maybe_unused]] const winrt::Microsoft::ReactNative::ComponentView &view,
+  const winrt::Microsoft::ReactNative::CreateAutomationPeerArgs &args) noexcept {
+  // Return the button's native automation peer instead of the default ContentIsland peer
+  // This fixes the "pane" announcement issue
+  if (m_button) {
+    return m_button.OnCreateAutomationPeer();
+  }
+  // Fallback to default if button not initialized yet
+  return args.DefaultAutomationPeer();
+}
+
 #endif // #ifdef RNW_NEW_ARCH
 
 } // namespace winrt::myfancymod::implementation

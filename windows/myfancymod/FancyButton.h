@@ -42,6 +42,14 @@ struct FancyButtonComponentView : winrt::implements<FancyButtonComponentView, wi
     const winrt::Microsoft::ReactNative::ComponentView &/*view*/,
     const winrt::Microsoft::ReactNative::IComponentState &newState) noexcept override;
 
+  // Override CreateAutomationPeer to use button's native automation peer
+  winrt::Windows::Foundation::IInspectable CreateAutomationPeer(
+    const winrt::Microsoft::ReactNative::ComponentView &view,
+    const winrt::Microsoft::ReactNative::CreateAutomationPeerArgs &args) noexcept override;
+
+  // Make button public so CreateAutomationPeer can access it
+  winrt::Microsoft::UI::Xaml::Controls::Button m_button{ nullptr };
+
 private:
   void RefreshSize();
 
